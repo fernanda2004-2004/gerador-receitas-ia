@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Receitas IA</title>
+</head>
+<body>
+
+<h1>🍳 Gerador de Receitas com IA</h1>
+
+<input id="ingredientes" placeholder="Digite os ingredientes">
+<button onclick="gerar()">Gerar Receita</button>
+
+<div id="resultado"></div>
+
+<script>
+async function gerar() {
+
+const ingredientes =
+document.getElementById("ingredientes").value;
+
+const resposta = await fetch("/api/receita", {
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+ingredientes
+})
+});
+
+const dados = await resposta.json();
+
+document.getElementById("resultado").innerText =
+dados.receita;
+
+}
+</script>
+
+</body>
+</html>
